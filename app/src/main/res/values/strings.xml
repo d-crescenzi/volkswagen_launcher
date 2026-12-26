@@ -27,4 +27,7 @@
     <string name="media_bt_off_cta">Attiva Bluetooth</string>
 
     <string name="cannot_open">Non riesco ad aprire</string>
+
+    <string name="canbus_channel">CAN</string>
+    <string name="canbus_listening">Ascolto CAN attivo</string>
 </resources>

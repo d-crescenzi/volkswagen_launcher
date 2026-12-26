@@ -5,6 +5,11 @@
     <!-- Reading the adapter on/off state: pre-12 needs BLUETOOTH; 12+ needs no permission. -->
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
 
+    <!-- UNUSED: only for the reference CAN capture in .service.canbus (not wired up). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -43,6 +48,16 @@
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
+        </service>
+
+        <!-- UNUSED: reference CAN listener, never started by the launcher. -->
+        <service
+            android:name=".service.canbus.CanService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="canbus" />
         </service>
 
     </application>
